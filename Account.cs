@@ -15,6 +15,8 @@ namespace RPGDungeonAdventure
         private bool accountCreation = true;
         private bool isLoggedIn = true;
         private int numOfUsers = 0;
+        List<Transaction> listOfTransactions = new List<Transaction>();
+
 
         public void InitializeProgram()
         {
@@ -82,7 +84,7 @@ namespace RPGDungeonAdventure
 
             if (readPIN == readPINAgain)
             {
-                User user = new User(readUsername, readPIN, initialMoneyAmount);
+                User user = new User(readUsername, readPIN);
                 
                 userManager.AddUser(user, numOfUsers);       
 
@@ -192,7 +194,7 @@ namespace RPGDungeonAdventure
             {
                 if (readUsername == list[i].Username)
                 {
-                    Console.WriteLine("Available Balance: " + list[i].Balance);
+                    Console.WriteLine("Available Balance: " + listOfTransactions[i].AccountBalance);
                     Console.WriteLine();
                 }
             }
@@ -208,14 +210,21 @@ namespace RPGDungeonAdventure
 
             Deposit deposit = new Deposit(readUsername, newBalance);
 
+            TransactionType transactionType = new TransactionType(deposit);
+
+            //Balance balance = new Balance();
+            
             User[] list = userManager.GetUsers();
 
             for (int i = 0; i < numOfUsers; i++)
             {
                 if (readUsername == list[i].Username)
                 {
-                    list[i].Balance += newBalance;
+                    //list[i].CurrentBalance = balance;
                     list[i].Deposit = deposit;
+                    list[i].TransactionType = transactionType;
+
+                    listOfTransactions.Add(new Transaction() { User = list[i], Deposit = deposit, TransactionType = transactionType, AccountBalance = newBalance });
                 }
             }
 
@@ -233,14 +242,21 @@ namespace RPGDungeonAdventure
 
             Withdrawal withdrawal = new Withdrawal(readUsername, newBalance);
 
+            TransactionType transactionType = new TransactionType(withdrawal);
+
+            //Balance balance = new Balance();
+
             User[] list = userManager.GetUsers();
 
             for (int i = 0; i < numOfUsers; i++)
             {
                 if (readUsername == list[i].Username)
                 {
-                    list[i].Balance -= newBalance;
+                    //list[i].CurrentBalance = balance;
                     list[i].Withdrawal = withdrawal;
+                    list[i].TransactionType = transactionType;
+
+                    listOfTransactions.Add(new Transaction() { User = list[i], Withdrawal = withdrawal, TransactionType = transactionType, AccountBalance = newBalance });
                 }
             }
 
@@ -266,6 +282,8 @@ namespace RPGDungeonAdventure
 
             TransferMoney tf = new TransferMoney(readAccount, readRecipient, amount);
 
+            TransactionType transactionType = new TransactionType(tf);
+
             User[] list = userManager.GetUsers();
 
             for (int i = 0; i < numOfUsers; i++)
@@ -273,14 +291,7 @@ namespace RPGDungeonAdventure
                 if (readUsername == list[i].Username)
                 {
                     list[i].TransferMny = tf;
-
-                    Console.WriteLine(list[i].Username);
-                    Console.WriteLine(list[i].PIN);
-                    Console.WriteLine(list[i].Balance);
-
-                    Console.WriteLine(list[i].TransferMny.AccountSender);
-                    Console.WriteLine(list[i].TransferMny.AccountReceiver);
-                    Console.WriteLine(list[i].TransferMny.AmountTransferred);
+                    list[i].TransactionType = transactionType;
                 }
 
                 if (readRecipient == list[i].Username)
@@ -293,9 +304,9 @@ namespace RPGDungeonAdventure
 
                 if (checkAccount)
                 {
-                    if (list[i].Balance != 0)
+                    if (listOfTransactions[i].AccountBalance != 0)
                     {
-                        list[i].Balance -= amount;
+                        listOfTransactions[i].AccountBalance -= amount;
 
                         Console.WriteLine("Transfer successfull :)");
                         Console.WriteLine();
@@ -309,7 +320,7 @@ namespace RPGDungeonAdventure
 
                 if (checkRecipient)
                 {
-                    list[i].Balance += amount;
+                    listOfTransactions[i].AccountBalance += amount;
                 }                
             }
         }
@@ -318,24 +329,28 @@ namespace RPGDungeonAdventure
         {
             User[] list = userManager.GetUsers();
 
+            var table = new ConsoleTable("Transaction Type", "Sender", "Receiver", "Amount Transferred", "Source Account", "Amount deposited", "Source Account", "Amount Withdrawn", "Available Balance");
+
             for (int i = 0; i < numOfUsers; i++)
             {
-                if (readUsername == list[i].Username)
+                if (readUsername == listOfTransactions[i].User.Username)
                 {
-                    var table = new ConsoleTable("Sender", "Receiver", "Amount Transferred", "Source Account", "Amount deposited", "Source Account", "Amount Withdrawn");
-
-                    table.AddRow(
-                        list[i].TransferMny.AccountSender,
-                        list[i].TransferMny.AccountReceiver,
-                        list[i].TransferMny.AmountTransferred,
-                        list[i].Deposit.SourceAccount,
-                        list[i].Deposit.DepositAmount,
-                        list[i].Withdrawal.SourceAccount,
-                        list[i].Withdrawal.WithdrawalAmount);
-
-                    table.Write(Format.MarkDown);                    
-                }
-            }
+                    for (int j = 0; j < listOfTransactions.Count; j++)
+                    {
+                        table.AddRow(
+                            listOfTransactions[j].TransactionType.TypeofTransaction,
+                            listOfTransactions[j].TransferMoney.AccountSender,
+                            listOfTransactions[j].TransferMoney.AccountReceiver,
+                            listOfTransactions[j].TransferMoney.AmountTransferred,
+                            listOfTransactions[j].Deposit.SourceAccount,
+                            listOfTransactions[j].Deposit.DepositAmount,
+                            listOfTransactions[j].Withdrawal.SourceAccount,
+                            listOfTransactions[j].Withdrawal.WithdrawalAmount,
+                            listOfTransactions[j].BalanceValues[j]);
+                    }
+                    table.Write(Format.MarkDown);
+                }                
+            } 
         }
     }
 }
