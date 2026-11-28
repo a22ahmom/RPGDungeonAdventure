@@ -11,7 +11,7 @@ namespace RPGDungeonAdventure
         private Withdrawal withdrawal = new Withdrawal(0);
         private TransferMoney transferMoney = new TransferMoney(null, null, 0);
         private TransactionType transactionType;
-        private static string sourceAccount = "";
+        private string sourceAccount = "";
         private int accountBalance = 0;
 
         public int AccountBalance

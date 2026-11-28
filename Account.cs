@@ -191,7 +191,7 @@ namespace RPGDungeonAdventure
             {
                 if (readUsername == list[i].Username)
                 {
-                    Console.WriteLine("Available Balance: " + listOfTransactions[i].AccountBalance);
+                    Console.WriteLine("Available Balance: " + list[i].AvailableBalance + " " + "SEK");
                     Console.WriteLine();
                 }
             }
@@ -254,7 +254,7 @@ namespace RPGDungeonAdventure
 
                     listOfTransactions.Add(new Transaction() 
                     { 
-                        User = list[i], 
+                        User = list[i],
                         Withdrawal = withdrawal, 
                         TransactionType = transactionType, 
                         AccountBalance = list[i].AvailableBalance, 
@@ -270,11 +270,11 @@ namespace RPGDungeonAdventure
         private void TransferMoney()
         {
             Console.Write("From account: ");
-            string readAccount = Console.ReadLine();
+            string sender = Console.ReadLine();
             Console.WriteLine();
 
             Console.Write("To recipient: ");
-            string readRecipient = Console.ReadLine();
+            string receiver = Console.ReadLine();
             Console.WriteLine();
 
             Console.Write("Amount: ");
@@ -283,9 +283,9 @@ namespace RPGDungeonAdventure
 
             int amount = int.Parse(readAmount);
 
-            TransferMoney tf = new TransferMoney(readAccount, readRecipient, amount);
+            TransferMoney transferMoney = new TransferMoney(sender, receiver, amount);
 
-            TransactionType transactionType = new TransactionType(tf);
+            TransactionType transactionType = new TransactionType(transferMoney);
 
             List<User> list = userManager.GetUsers();
 
@@ -293,23 +293,32 @@ namespace RPGDungeonAdventure
             {
                 if (readUsername == list[i].Username)
                 {
-                    list[i].TransferMny = tf;
+                    list[i].TransferMny = transferMoney;
                     list[i].TransactionType = transactionType;
                 }
 
-                if (readRecipient == list[i].Username)
+                if (receiver == list[i].Username)
                 {
-                    list[i].TransferMny = tf;
+                    list[i].TransferMny = transferMoney;
                 }
 
-                bool checkAccount = readAccount == list[i].Username;
-                bool checkRecipient = readRecipient == list[i].Username;
+                bool checkAccount = sender == list[i].Username;
+                bool checkRecipient = receiver == list[i].Username;
 
                 if (checkAccount)
                 {
                     if (listOfTransactions[i].AccountBalance != 0)
                     {
-                        listOfTransactions[i].AccountBalance -= amount;
+                        list[i].AvailableBalance -= amount;
+
+                        listOfTransactions.Add(new Transaction()
+                        {
+                            User = list[i],
+                            TransferMoney = transferMoney,
+                            TransactionType = transactionType,
+                            AccountBalance = list[i].AvailableBalance,
+                            SourceAccount = list[i].Username
+                        });
 
                         Console.WriteLine("Transfer successfull :)");
                         Console.WriteLine();
@@ -323,7 +332,16 @@ namespace RPGDungeonAdventure
 
                 if (checkRecipient)
                 {
-                    listOfTransactions[i].AccountBalance += amount;
+                    list[i].AvailableBalance += amount;
+
+                    listOfTransactions.Add(new Transaction()
+                    {
+                        User = list[i],
+                        TransferMoney = transferMoney,
+                        TransactionType = transactionType,
+                        AccountBalance = list[i].AvailableBalance,
+                        SourceAccount = list[i].Username
+                    });
                 }                
             }
         }
@@ -344,11 +362,12 @@ namespace RPGDungeonAdventure
                         listOfTransactions[i].TransactionType.TypeofTransaction,
                         listOfTransactions[i].TransferMoney.AccountSender,
                         listOfTransactions[i].TransferMoney.AccountReceiver,
-                        listOfTransactions[i].TransferMoney.AmountTransferred,
+                        listOfTransactions[i].TransferMoney.AmountTransferred + " " + "SEK",
                         listOfTransactions[i].SourceAccount,
-                        listOfTransactions[i].Deposit.DepositAmount,
-                        listOfTransactions[i].Withdrawal.WithdrawalAmount,
-                        listOfTransactions[i].AccountBalance);
+                        listOfTransactions[i].Deposit.DepositAmount + " " + "SEK",
+                        listOfTransactions[i].Withdrawal.WithdrawalAmount + " " + "SEK",
+                        listOfTransactions[i].AccountBalance + " " + "SEK"
+                    );
                 }
             }
             table.Write(Format.MarkDown);
