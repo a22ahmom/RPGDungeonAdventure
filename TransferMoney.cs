@@ -6,9 +6,9 @@ namespace RPGDungeonAdventure
 {
     internal class TransferMoney
     {
-        private string accountSender;
-        private string accountReceiver;
-        private int amountTransferred;
+        private string accountSender = "";
+        private string accountReceiver = "";
+        private int amountTransferred = 0;
 
         public TransferMoney(string accSender, string accReceiver, int amTransferred)
         {

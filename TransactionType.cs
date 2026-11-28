@@ -6,7 +6,7 @@ namespace RPGDungeonAdventure
 {
     internal class TransactionType
     {
-        private string typeofTransaction;
+        private string typeofTransaction = "";
         public TransactionType(Deposit transactionType)
         {
             this.typeofTransaction = "deposit";

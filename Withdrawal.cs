@@ -6,25 +6,11 @@ namespace RPGDungeonAdventure
 {
     internal class Withdrawal
     {
-        private string sourceAccount;
-        private int withdrawalAmount;
+        private int withdrawalAmount = 0;
 
-        public Withdrawal(string sourceAcc, int withdrawalAmt)
+        public Withdrawal(int withdrawalAmt)
         {
-            this.sourceAccount = sourceAcc;
             this.withdrawalAmount = withdrawalAmt;
-        }
-
-        public string SourceAccount
-        {
-            get
-            {
-                return sourceAccount;
-            }
-            set
-            {
-                sourceAccount = value;
-            }
         }
 
         public int WithdrawalAmount

@@ -7,15 +7,24 @@ namespace RPGDungeonAdventure
     internal class Transaction
     {
         private User user;
-        private Deposit deposit = new Deposit(null, 0);
-        private Withdrawal withdrawal = new Withdrawal(null, 0);
+        private Deposit deposit = new Deposit(0);
+        private Withdrawal withdrawal = new Withdrawal(0);
         private TransferMoney transferMoney = new TransferMoney(null, null, 0);
         private TransactionType transactionType;
-        //private Balance accountBalance;//  = new Balance();
-        private static int accountBalance = 0;
+        private static string sourceAccount = "";
+        private int accountBalance = 0;
 
-        private static List<int> balanceValues = new List<int>();
-
+        public int AccountBalance
+        {
+            get
+            {
+                return accountBalance;
+            }
+            set
+            {
+                accountBalance = value;
+            }
+        }
         public User User
         {
             get
@@ -25,18 +34,6 @@ namespace RPGDungeonAdventure
             set
             {
                 user = value;
-            }
-        }
-
-        public List<int> BalanceValues
-        {
-            get
-            {
-                return balanceValues;
-            }
-            set
-            {
-                balanceValues = value;
             }
         }
         public Deposit Deposit
@@ -87,32 +84,15 @@ namespace RPGDungeonAdventure
             }
         }
 
-        public int AccountBalance
+        public string SourceAccount
         {
             get
             {
-                return accountBalance;
+                return sourceAccount;
             }
             set
             {
-                for (int i = balanceValues.Count; i <= balanceValues.Count;)
-                {
-                    if (transactionType.TypeofTransaction == "deposit")
-                    {
-                        accountBalance += value;
-                        balanceValues.Add(accountBalance);
-                    }
-
-                    if (transactionType.TypeofTransaction == "withdrawal")
-                    {
-                        accountBalance -= value;
-
-                        balanceValues.Add(accountBalance);
-                                              
-                    }
-
-                    return;
-                }
+                sourceAccount = value;
             }
         }
     }

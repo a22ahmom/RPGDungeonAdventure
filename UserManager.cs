@@ -6,21 +6,15 @@ namespace RPGDungeonAdventure
 {
     internal class UserManager
     {
-        private User[] list = new User[5];
+        private List<User> list = new List<User>();
 
-        public bool AddUser(User user, int numOfUsers)
+        public bool AddUser(User user)
         {
-            for (int i = 0; i <= numOfUsers; i++)
-            {
-                if (list[i] == null)
-                {
-                    list[i] = user;
-                }
-            }
+            list.Add(user);
             return true;
         }
 
-        public User[] GetUsers()
+        public List<User> GetUsers()
         {
             return list;
         }

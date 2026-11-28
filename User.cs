@@ -7,15 +7,13 @@ namespace RPGDungeonAdventure
 {
     internal class User
     {
-        private string username;
-        private string pin;
-        //private Balance currentBalance; // = new Balance(deposit); // = new Balance(null, withdrawal);
+        private string username = "";
+        private string pin = "";
         private TransferMoney transferMny = new TransferMoney(null, null, 0);
-        private Deposit deposit = new Deposit(null, 0);
-        private Withdrawal withdrawal = new Withdrawal(null, 0);
         private TransactionType transactionType;
+        private int availableBalance = 0;
 
-        public User(string username, string pin, Balance balance = null, TransferMoney transferMoney = null, Deposit deposit = null, Withdrawal withdrawal = null)
+        public User(string username, string pin, TransferMoney transferMoney = null, Deposit deposit = null, Withdrawal withdrawal = null)
         {
             this.username = username;
             this.pin = pin;
@@ -45,18 +43,6 @@ namespace RPGDungeonAdventure
             }
         }
 
-        //public Balance CurrentBalance
-        //{
-        //    get
-        //    {
-        //        return currentBalance;
-        //    }
-        //    set
-        //    {
-        //        currentBalance = value;
-        //    }
-        //}
-
         public TransferMoney TransferMny
         {
             get
@@ -69,30 +55,6 @@ namespace RPGDungeonAdventure
             }
         }
 
-        public Deposit Deposit
-        {
-            get
-            {
-                return deposit;
-            }
-            set
-            {
-                deposit = value;
-            }
-        }
-
-        public Withdrawal Withdrawal
-        {
-            get
-            {
-                return withdrawal;
-            }
-            set
-            {
-                withdrawal = value;
-            }
-        }
-
         public TransactionType TransactionType
         {
             get
@@ -102,6 +64,18 @@ namespace RPGDungeonAdventure
             set
             {
                 transactionType = value;
+            }
+        }
+
+        public int AvailableBalance
+        {
+            get
+            {
+                return availableBalance;
+            }
+            set
+            {
+                availableBalance = value;
             }
         }
     }
